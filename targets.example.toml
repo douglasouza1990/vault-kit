@@ -1,0 +1,18 @@
+# targets.toml — declare SÓ os bancos a que você tem acesso. Cada um vira um vault próprio.
+# Fica na pasta de dados do vault-kit (veja `python vk.py init`), nunca no git.
+
+[settings]
+# vaults_dir = "~/vaults"      # onde as notas ficam (default: <pasta de dados>/vaults)
+# claude_bin = "C:/Users/voce/AppData/Roaming/npm/claude.cmd"   # só se `claude` não estiver no PATH
+
+[targets.meu-banco]            # o nome vira o nome do vault e o valor de --target
+host = "db.exemplo.com.br"
+port = 5432
+dbname = "mydb"
+user = "meu.usuario"
+sslmode = "require"            # padrão: require (prefer só em localhost); verify-full se tiver CA
+read_only = true               # força default_transaction_read_only=on (recomendado)
+# Senha — escolha UMA; sem nenhuma, o libpq usa ~/.pgpass (Mac) ou %APPDATA%\postgresql\pgpass.conf (Windows):
+# password_env = "VK_PW_MEU_BANCO"          # nome de uma variável de ambiente
+# password_file = "~/.secrets/meu-banco.pw" # arquivo com a senha numa linha
+# title = "Meu Banco"          # opcional, título da página inicial
