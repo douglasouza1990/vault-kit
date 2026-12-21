@@ -9,6 +9,11 @@
   python vk.py html ...                  repassa para build_html.py
   python vk.py weekly [--only a,b]       manutenção semanal (relink + refresh + audit + lint)
   python vk.py schedule install|uninstall|print
+  python vk.py doctor                    confere o ambiente e os bancos, em português
+  python vk.py add-target NOME --host H --dbname D --user U
+  python vk.py set-password NOME         senha por caixa de diálogo, nunca pelo chat
+  python vk.py check-connection NOME
+  python vk.py install-rules             registra os vaults nas regras globais do Claude
 """
 import os
 import subprocess
@@ -20,7 +25,10 @@ import vault_config
 HERE = Path(__file__).resolve().parent
 SCRIPTS = {"vault": "vault.py", "refresh": "refresh_descriptions.py", "lint": "lint_standards.py",
            "html": "build_html.py", "attention": "attention_points.py",
-           "weekly": "weekly.py", "schedule": "schedule_task.py"}
+           "weekly": "weekly.py", "schedule": "schedule_task.py",
+           "doctor": "onboarding.py", "add-target": "onboarding.py",
+           "set-password": "onboarding.py", "check-connection": "onboarding.py",
+           "install-rules": "onboarding.py"}
 
 
 def main() -> None:
@@ -47,7 +55,8 @@ def main() -> None:
             print(f"nenhum target em {vault_config.config_path()} (rode: python vk.py init)")
     elif cmd in SCRIPTS:
         env = {**os.environ, "PYTHONUTF8": "1"}
-        sys.exit(subprocess.call([sys.executable, str(HERE / SCRIPTS[cmd]), *rest], cwd=HERE, env=env))
+        extra = [cmd] if SCRIPTS[cmd] == "onboarding.py" else []
+        sys.exit(subprocess.call([sys.executable, str(HERE / SCRIPTS[cmd]), *extra, *rest], cwd=HERE, env=env))
     else:
         sys.exit(__doc__)
 

@@ -1,5 +1,20 @@
 # vault-kit
 
+## Começo rápido (sem conhecimento técnico)
+Abra o app do Claude Code (qualquer pasta) e cole:
+
+> Use o repositório https://github.com/douglasouza1990/vault-kit para documentar o meu banco de dados. Baixe a branch `portable-vault` em uma pasta `vault-kit` dentro da minha pasta pessoal, leia o `CLAUDE.md` e siga a seção "Primeiro uso". Faça tudo você mesmo e me pergunte só o que precisar.
+
+O Claude baixa o repo, instala o que falta, pergunta os dados do banco (endereço, banco e usuário: peça a quem
+administra), recebe a senha numa caixa de diálogo (ela **não** passa pelo chat), gera a documentação e deixa
+qualquer conversa futura sabendo usá-la.
+
+Pré-requisitos: Python 3.11+, Git, Claude Code logado e acesso ao repo (o dono precisa convidar seu usuário do
+GitHub; o Git precisa estar logado nele, por exemplo com `gh auth login`).
+
+---
+
+
 Documenta procedures, funções, tabelas e views de bancos PostgreSQL em notas Markdown
 (uma por objeto), mantém as descrições em dia com o Claude e audita as que ficaram erradas.
 Funciona em macOS e Windows (Linux deve funcionar; não testado).
